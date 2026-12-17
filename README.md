@@ -1,19 +1,43 @@
-# SABONG24 Football Scores
+# SABONG Football History
 
-Football-only Telegram bot for live scores, fixtures and results.
+SABONG is a self-contained Telegram football history archive. It shares short entries about legendary players, major tournaments and important milestones in the game.
 
 ## Commands
 
-- `/start`
-- `/live`
-- `/today`
-- `/help`
+- `/start` — Start the bot
+- `/legend` — Discover a famous footballer
+- `/tournament` — Read about a historic tournament
+- `/milestone` — Explore an important moment in football history
+- `/history` — Get a random history entry
+- `/help` — Show the command guide
 
-## Environment variables
+## Requirements
 
-- `TELEGRAM_SCOREBOT_TOKEN`
-- `API_FOOTBALL_KEY`
+- Python 3.10 or newer
+- A Telegram bot token from [@BotFather](https://t.me/BotFather)
 
-The bot uses API-Football for match data. Do not commit API keys or Telegram tokens to GitHub.
+All entries are stored in `bot.py`. The bot does not use API-Football, any external API key, a database, or any external football-data service.
 
-No betting odds or gambling features are included.
+## Run locally
+
+```bash
+pip install -r requirements.txt
+export TELEGRAM_BOT_TOKEN="YOUR_BOT_TOKEN"
+python bot.py
+```
+
+On Windows PowerShell:
+
+```powershell
+$env:TELEGRAM_BOT_TOKEN="YOUR_BOT_TOKEN"
+python bot.py
+```
+
+## Deployment
+
+Set `TELEGRAM_BOT_TOKEN` in your hosting provider's environment variables and use:
+
+- Build command: `pip install -r requirements.txt`
+- Start command: `python bot.py`
+
+The history archive is built into the source code, so no database or external data service is needed.
